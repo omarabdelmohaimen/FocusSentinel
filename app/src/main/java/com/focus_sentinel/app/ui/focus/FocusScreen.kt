@@ -21,12 +21,11 @@ import com.focus_sentinel.app.ui.theme.FocusSentinelTheme
 
 @Composable
 fun FocusScreen(
-    navController: androidx.navigation.NavHostController,
+    navController: androidx.navigation.NavHostController? = null,
     sessionVm: SessionViewModel = viewModel()
 ) {
     FocusSentinelTheme(darkTheme = true) {
         val state by sessionVm.uiState.collectAsState()
-        val scope = rememberCoroutineScope()
 
         var cameraBound by remember { mutableBooleanOf(false) }
         var frontCamera by remember { mutableStateOf(false) }
@@ -50,7 +49,7 @@ fun FocusScreen(
                     .paddingTop(48.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = { navController.popBackStack() }) {
+                IconButton(onClick = { navController?.popBackStack() }) {
                     Icon(androidx.compose.material3.Icons.Default.ArrowBack, contentDescription = null)
                 }
                 Spacer(modifier = Modifier.width(12.dp))
@@ -77,9 +76,9 @@ fun FocusScreen(
                 // Large verified timer
                 Text(
                     text = formatTime(sessionVm.verifiedStudyMs),
-                    style = MaterialTheme.typography.copy(displayLarge = MaterialTheme.typography.displayLarge.copy(
+                    style = MaterialTheme.typography.displayLarge.copy(
                         fontSize = 64.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
-                    ).displayLarge),
+                    ),
                     color = if (sessionVm.currentState == SessionState.STUDYING)
                         MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                 )

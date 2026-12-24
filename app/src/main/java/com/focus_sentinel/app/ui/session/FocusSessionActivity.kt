@@ -103,6 +103,6 @@ class FocusSessionActivity : AppCompatActivity() {
             }
         }
 
-        FocusScreen(androidx.navigation.NavHostController(this), sessionVm)
+        FocusScreen(sessionVm = sessionVm)
     }
 }

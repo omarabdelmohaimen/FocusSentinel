@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.kapt") version "1.9.22"
     id("androidx.navigation.safeargs.kotlin")
     id("androidx.room.room-gradle-plugin")
 }
@@ -24,9 +25,12 @@ android {
     signingConfigs {
         create("release") {
             storeFile = rootProject.file("release-keystore.jks")
-            storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: "focussentinel"
-            keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "focussentinel"
-            keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: "focussentinel"
+            storePassword = project.findProperty("RELEASE_STORE_PASSWORD")?.toString()
+                ?: System.getenv("RELEASE_STORE_PASSWORD") ?: "focussentinel"
+            keyAlias = project.findProperty("RELEASE_KEY_ALIAS")?.toString()
+                ?: System.getenv("RELEASE_KEY_ALIAS") ?: "focussentinel"
+            keyPassword = project.findProperty("RELEASE_KEY_PASSWORD")?.toString()
+                ?: System.getenv("RELEASE_KEY_PASSWORD") ?: "focussentinel"
         }
         create("debug") {
             storeFile = rootProject.file("debug-keystore.jks")
@@ -137,9 +141,9 @@ dependencies {
     implementation("com.jakewharton.timber:timber:5.2.1")
 
     // TensorFlow Lite for on-device object detection
+    // Add models/*.tflite assets to app/src/main/assets/models/ for real phone detection.
+    // Without a model, PhoneDetector gracefully reports detection as disabled.
     implementation("org.tensorflow:tensorflow-lite:2.14.0")
-    implementation("org.tensorflow:tensorflow-lite-support:0.4.2")
-    implementation("org.tensorflow:tensorflow-lite-task-vision:0.4.2")
 
     // Test dependencies
     testImplementation("junit:junit:4.13.2")
