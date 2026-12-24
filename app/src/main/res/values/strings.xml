@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusSentinel</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="channel_monitoring">Study Monitoring</string>
+    <string name="channel_monitoring_desc">Active study session monitoring</string>
+    <string name="channel_alarms">Distraction Alarms</string>
+    <string name="channel_reminders">Study Reminders</string>
+    <string name="notification_monitoring_title">FocusSentinel — Monitoring</string>
+    <string name="notification_monitoring_text">Study session in progress. Camera monitoring active.</string>
+    <string name="distraction_alarm_title">Distraction Detected</string>
+    <string name="distraction_alarm_text">Phone interaction detected. Timer paused.</string>
+    <string name="away_alarm_title">Away from desk</string>
+    <string name="away_alarm_text">You\'ve been away from your desk. Timer paused.</string>
+    <string name="perm_camera_rationale">FocusSentinel needs camera access to monitor your study session and detect distractions.</string>
+    <string name="perm_notification_rationale">Notifications keep you informed about your session, breaks, and distractions.</string>
+</resources>
